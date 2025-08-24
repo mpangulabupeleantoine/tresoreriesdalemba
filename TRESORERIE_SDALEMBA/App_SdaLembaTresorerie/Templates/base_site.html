@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+
+{% block branding %}
+  <h1 id="site-name"><a href="{% url 'admin:index' %}">Trésorerie SDA Lemba</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+  <div id="custom-link">
+    <a href="{% url 'ajouter_don' %}" style="margin-right: 20px;">➕ Ajouter un don</a>
+  </div>
+{% endblock %}

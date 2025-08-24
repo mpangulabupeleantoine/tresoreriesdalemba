@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un Don</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f3f6f9;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 50%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        .btn-retour {
+            margin-top: 10px;
+            display: inline-block;
+            text-align: center;
+            color: #2980b9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-retour:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Ajouter un Don</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Enregistrer</button>
+        </form>
+        <a class="btn-retour" href="{% url 'admin:index' %}">← VOIRE LA BASE DES DONNEES</a>
+    </div>
+</body>
+    <script>
+        function updateTotals() {
+            let dime_usd = parseFloat(document.getElementById("id_DIME_EN_USD").value) || 0;
+            let offra_usd = parseFloat(document.getElementById("id_OFFRA_EN_USD").value) || 0;
+            let dime_fc = parseInt(document.getElementById("id_DIME_EN_FC").value) || 0;
+            let offra_fc = parseInt(document.getElementById("id_OFFRA_EN_FC").value) || 0;
+
+            let total_usd = dime_usd + offra_usd;
+            let total_fc = dime_fc + offra_fc;
+
+            document.getElementById("id_TOTAL_USD").value = total_usd.toFixed(1);
+            document.getElementById("id_TOTAL_FC").value = total_fc.toString();
+        }
+
+        document.getElementById("id_DIME_EN_USD").addEventListener("input", updateTotals);
+        document.getElementById("id_OFFRA_EN_USD").addEventListener("input", updateTotals);
+        document.getElementById("id_DIME_EN_FC").addEventListener("input", updateTotals);
+        document.getElementById("id_OFFRA_EN_FC").addEventListener("input", updateTotals);
+    </script>
+
+</body>
+</html>
